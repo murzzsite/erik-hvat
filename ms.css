@@ -187,3 +187,6 @@ body.ms-prose .ms-btn--acc{color:#07140c;}
 .ms-pn a span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ms-muted);margin-bottom:6px;}
 .ms-pn a.r{text-align:right;}
 @media(max-width:820px){.ms-lib{grid-template-columns:1fr}.ms-art:last-child:nth-child(odd){max-width:none}.ms-prod{grid-template-columns:1fr}.ms-prod .im img{width:150px}.ms-pn{grid-template-columns:1fr}.ms-pn a.r{text-align:left}}
+
+/* картинка в начале библиотеки: края растворены в цвет страницы */
+.ms-libpic{display:block;width:min(560px,92vw);height:auto;margin:8px auto -6px;}
