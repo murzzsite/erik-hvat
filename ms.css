@@ -139,3 +139,13 @@ body.ms-prose .ms-btn--acc{color:#07140c;}
   .ms-form{padding:24px;}
   .ms-dir{padding:30px 22px 28px;}
 }
+
+/* Меню проекта «Мастер слова» */
+.ms-subnav{background:#06222a;border-bottom:1px solid rgba(128,83,50,.55);position:relative;z-index:5;}
+.ms-subnav .container{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;padding-top:11px;padding-bottom:11px;}
+.ms-subnav a{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ms-muted);padding:6px 4px;border-bottom:2px solid transparent;transition:.2s ease;}
+.ms-subnav a:hover{color:var(--ms-gold-soft);}
+.ms-subnav a.on{color:var(--ms-gold-soft);border-bottom-color:var(--ms-gold);}
+/* картинка в карточке направления */
+.ms-dir .pic{display:block;width:min(240px,62%);height:auto;aspect-ratio:1/1;object-fit:cover;margin:6px auto 22px;border-radius:14px;border:1px solid rgba(213,166,110,.45);}
+@media(max-width:560px){.ms-subnav .container{gap:4px 14px}.ms-subnav a{font-size:13px}}
