@@ -149,3 +149,8 @@ body.ms-prose .ms-btn--acc{color:#07140c;}
 /* картинка в карточке направления */
 .ms-dir .pic{display:block;width:min(240px,62%);height:auto;aspect-ratio:1/1;object-fit:cover;margin:6px auto 22px;border-radius:14px;border:1px solid rgba(213,166,110,.45);}
 @media(max-width:560px){.ms-subnav .container{gap:4px 14px}.ms-subnav a{font-size:13px}}
+
+/* картинка в начале страниц направлений (вместо короткой линии) */
+.ms-dhero::after{display:none;}
+.ms-dhero{padding-bottom:44px;}
+.ms-hero-pic{display:block;width:min(260px,62vw);height:auto;aspect-ratio:1/1;object-fit:cover;margin:26px auto 0;border-radius:16px;border:1px solid rgba(213,166,110,.5);box-shadow:0 18px 40px -22px rgba(0,0,0,.6);}
