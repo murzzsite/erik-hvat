@@ -375,4 +375,7 @@ h1.eyebrow,.page-hero h1.eyebrow{margin:0 0 16px;line-height:1.4;font-size:13px;
   .form-section>h2,.form-section>.lede{text-align:center;margin-left:auto;margin-right:auto;}
   .form-section>.form,.form-section>form{margin-left:auto;margin-right:auto;}
   .form-section .tg-alt,.form-section>p:not(.lede),.form-section>.btn-row{text-align:center;justify-content:center;}
+  .song-order{text-align:center;}
+  .song-order .lede{margin-left:auto;margin-right:auto;}
+  .song-order .btn-row{justify-content:center;}
 }
