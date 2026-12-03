@@ -366,7 +366,8 @@ h1.eyebrow,.page-hero h1.eyebrow{margin:0 0 16px;line-height:1.4;font-size:13px;
 /* 03.12: на десктопе заголовки и вводные тексты секций по центру, как на «Мастер слова» */
 @media (min-width:901px){
   .container>.eyebrow,.container>.breadcrumb{display:flex;justify-content:center;text-align:center;}
-  .container>h1,.container>h2,.container>h3{text-align:center;margin-left:auto;margin-right:auto;max-width:900px;}
+  .container>h1,.container>h2,.container>h3{text-align:center;}
+  .page-hero .container>h1,.section-tight .container>h2{margin-left:auto;margin-right:auto;}
   .container>.lede,.container>p.lead,.container>p.meta{text-align:center;margin-left:auto;margin-right:auto;max-width:760px;}
   .container>.btn-row{justify-content:center;}
   .container>.cert-grid,.container>.form,.container>.quote-block,.container>.bio-timeline{margin-left:auto;margin-right:auto;}
