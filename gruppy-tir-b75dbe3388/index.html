@@ -12,12 +12,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <style>
-.g-hero{padding:96px 0 72px;text-align:center;background:radial-gradient(900px 420px at 50% -10%,rgba(201,164,92,.14),transparent 70%),var(--bg-alt)}
-.g-hero .k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.g-hero h1{font-size:clamp(40px,7vw,84px);letter-spacing:.04em;margin:16px 0 6px;line-height:1.05}
-.g-hero .sub{font-family:var(--display);font-size:clamp(20px,3vw,30px);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 22px}
-.g-hero .slogan{font-family:var(--display);font-style:italic;font-size:clamp(22px,3vw,32px);color:var(--cream);margin:0 0 22px}
-.g-hero p.lede{max-width:700px;margin:0 auto 30px;color:var(--ink-soft);font-size:18px}
+.card p.slogan,.slogan{font-family:var(--display);font-style:italic;font-size:clamp(22px,3vw,30px);color:var(--cream);margin:0 0 18px}
 .g-sec{padding:84px 0}
 .g-sec h2{font-size:clamp(30px,4vw,46px);text-align:center;margin:0 0 12px}
 .g-sec .g-sub{text-align:center;color:var(--ink-soft);max-width:680px;margin:0 auto 44px;font-size:17px}
@@ -27,8 +22,9 @@
 .topic__art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .topic:hover .topic__art img{transform:scale(1.04)}
 .topic__art .ph{color:#8a7f66;font-size:14px;padding:20px;text-align:center;font-style:italic}
-.topic h3{font-size:21px;line-height:1.2;margin:18px 6px 10px}
-.topic__prob{margin:0 6px 14px;padding:11px 14px;border-left:3px solid var(--gold);background:rgba(201,164,92,.1);border-radius:0 10px 10px 0;color:var(--gold-soft);font-style:italic;font-family:var(--display);font-size:18px;line-height:1.3}
+.topic h3{font-size:21px;line-height:1.2;margin:18px 6px 10px;min-height:2.4em}
+.topic__prob{margin:0 6px 14px;padding:11px 14px;border-left:3px solid var(--gold);background:rgba(201,164,92,.1);border-radius:0 10px 10px 0;color:var(--gold-soft);font-style:italic;font-family:var(--display);font-size:18px;line-height:1.3;min-height:calc(2.6em + 22px);display:flex;align-items:flex-end}
+.topic__q{margin:0 6px 8px;color:var(--ink);font-weight:700;font-size:14.5px}
 .topic ul{margin:0 6px;padding-left:18px;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
 .topic ul li::marker{color:var(--gold)}
 .topic--more{display:none}.topics.is-open .topic--more{display:flex;animation:gIn .5s ease both}
@@ -131,16 +127,26 @@ html{scroll-behavior:smooth}
 </header>
 
 <!-- Блок 1. Первый экран -->
-<section class="g-hero" id="top">
+<section class="page-hero" id="top">
   <div class="container">
-    <div class="k">Эрик Хват</div>
-    <h1>ВСЕЛЕННАЯ ТИР</h1>
-    <p class="sub">Групповые занятия</p>
-    <p class="slogan">«Исследуйте. Понимайте. Меняйтесь.»</p>
+    <div class="breadcrumb"><a href="/index.html">Главная</a> / Групповые занятия</div>
+    <h1 class="eyebrow">Духовная Вселенная ТИР: Групповые занятия</h1>
     <p class="lede">Пространство совместной работы, в котором легче исследовать схожие проблемы, чтобы избавляться от болезненных переживаний и получать позитивные изменения.</p>
-    <div class="btn-row" style="justify-content:center">
-      <a href="#format" class="btn btn-gold">Выбрать формат участия</a>
-      <a href="#temy" class="btn btn-ghost">Посмотреть программу</a>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <h2 class="center">Практические занятия</h2>
+    <div class="grid" style="max-width:760px;margin:28px auto 0">
+      <div class="card" style="text-align:center">
+        <img src="i/sessiya.jpg" alt="Групповая онлайн-сессия" width="1400" height="933" style="width:100%;height:auto;display:block;border-radius:12px;margin:0 0 18px">
+        <p class="slogan">«Исследуйте. Понимайте. Меняйтесь.»</p>
+        <div class="btn-row" style="justify-content:center">
+          <a href="#format" class="btn btn-gold">Выбрать формат участия</a>
+          <a href="#temy" class="btn btn-ghost">Посмотреть программу</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -150,7 +156,7 @@ html{scroll-behavior:smooth}
   <div class="container">
     <h2>Темы групповых занятий</h2>
     <p class="g-sub">Каждая встреча посвящена отдельной теме. Выбирайте интересующее Вас направление и присоединяйтесь к группе.</p>
-    <div class="topics" id="topics"><article class="topic"><div class="topic__art"><img src="i/g2.jpg" alt="Ясное понимание своих поступков" loading="lazy"></div><h3>Ясное понимание своих поступков</h3><p class="topic__prob">«Я не понимаю, почему поступаю так».</p><ul><li>Автоматические реакции.</li><li>Излишние эмоции.</li><li>Нарушенная самооценка.</li><li>Привычки и предрассудки.</li></ul></article><article class="topic"><div class="topic__art"><img src="i/g1.jpg" alt="Единство знания и поступков" loading="lazy"></div><h3>Единство знания и поступков</h3><p class="topic__prob">«Знаю, как правильно, но делаю иначе».</p><ul><li>Ложные знания.</li><li>Самообман.</li><li>Суеверия и слухи.</li><li>Нерешительность.</li></ul></article><article class="topic"><div class="topic__art"><img src="i/g0.jpg" alt="От хаоса к внутреннему спокойствию" loading="lazy"></div><h3>От хаоса к внутреннему спокойствию</h3><p class="topic__prob">«Внутренний хаос».</p><ul><li>Тревожные новости.</li><li>Потеря близких.</li><li>Неразрешимые конфликты.</li><li>Жестокость и насилие.</li></ul></article><article class="topic"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Возврат застрявшего внимания</h3><p class="topic__prob">«Застрял(а) в прошлом».</p><ul><li>Подавленные мечты.</li><li>Внутренний голос.</li><li>Мнение авторитетов.</li><li>Опасное будущее.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Ясное движение к целям</h3><p class="topic__prob">«Делаю, но не понимаю, куда движусь».</p><ul><li>Недостигнутые цели.</li><li>Информационный шум.</li><li>Отрицательные примеры.</li><li>Недостающая информация.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Способ найти себя</h3><p class="topic__prob">«Потерял себя».</p><ul><li>Потерянная вера.</li><li>Неудачи и поражения.</li><li>Сравнения себя с другими.</li><li>Нехватка ресурсов.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Избавление от розовых очков</h3><p class="topic__prob">«Смотрю, но не вижу».</p><ul><li>Чужое мнение.</li><li>Опасное окружение.</li><li>Зрительство.</li><li>Страх наказания.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Изменения к лучшему</h3><p class="topic__prob">«Понимаю, но не меняю».</p><ul><li>Страх перемен.</li><li>Ограничивающие убеждения.</li><li>Внутреннее нежелание.</li><li>Не могу иметь (запреты на достижения).</li></ul></article></div>
+    <div class="topics" id="topics"><article class="topic"><div class="topic__art"><img src="i/g2.jpg" alt="Ясное понимание своих поступков" loading="lazy"></div><h3>Ясное понимание своих поступков</h3><p class="topic__prob">«Я не понимаю, почему поступаю так».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Автоматические реакции.</li><li>Излишние эмоции.</li><li>Нарушенная самооценка.</li><li>Привычки и предрассудки.</li></ul></article><article class="topic"><div class="topic__art"><img src="i/g1.jpg" alt="Единство знания и поступков" loading="lazy"></div><h3>Единство знания и поступков</h3><p class="topic__prob">«Знаю, как правильно, но делаю иначе».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Ложные знания.</li><li>Самообман.</li><li>Суеверия и слухи.</li><li>Нерешительность.</li></ul></article><article class="topic"><div class="topic__art"><img src="i/g0.jpg" alt="От хаоса к внутреннему спокойствию" loading="lazy"></div><h3>От хаоса к внутреннему спокойствию</h3><p class="topic__prob">«Внутренний хаос».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Тревожные новости.</li><li>Потеря близких.</li><li>Неразрешимые конфликты.</li><li>Жестокость и насилие.</li></ul></article><article class="topic"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Возврат застрявшего внимания</h3><p class="topic__prob">«Застрял(а) в прошлом».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Подавленные мечты.</li><li>Внутренний голос.</li><li>Мнение авторитетов.</li><li>Опасное будущее.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Ясное движение к целям</h3><p class="topic__prob">«Делаю, но не понимаю, куда движусь».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Недостигнутые цели.</li><li>Информационный шум.</li><li>Отрицательные примеры.</li><li>Недостающая информация.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Способ найти себя</h3><p class="topic__prob">«Потерял себя».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Потерянная вера.</li><li>Неудачи и поражения.</li><li>Сравнения себя с другими.</li><li>Нехватка ресурсов.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Избавление от розовых очков</h3><p class="topic__prob">«Смотрю, но не вижу».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Чужое мнение.</li><li>Опасное окружение.</li><li>Зрительство.</li><li>Страх наказания.</li></ul></article><article class="topic topic--more"><div class="topic__art"><div class="ph">Иллюстрация готовится</div></div><h3>Изменения к лучшему</h3><p class="topic__prob">«Понимаю, но не меняю».</p><p class="topic__q">Вопросы для проработки:</p><ul><li>Страх перемен.</li><li>Ограничивающие убеждения.</li><li>Внутреннее нежелание.</li><li>Не могу иметь (запреты на достижения).</li></ul></article></div>
     <div class="topics-more"><button class="btn btn-ghost" id="moreBtn" type="button">Показать ещё</button></div>
     <p class="topics-note">Темы самостоятельны. Они не являются последовательными этапами одной программы. Участники могут выбирать интересующие темы и посещать встречи в произвольном порядке.</p>
   </div>
@@ -159,9 +165,8 @@ html{scroll-behavior:smooth}
 <!-- Блок 3. Как проходят сессии -->
 <section class="g-sec section-alt" id="kak">
   <div class="container">
-    <h2>Как проходят групповые сессии</h2>
-    <p class="g-sub" style="margin-bottom:48px">Онлайн-встречи под руководством Эрика Хвата.</p>
-    <div class="fmt">
+    <h2 style="margin-bottom:48px">Как проходят групповые сессии</h2>
+        <div class="fmt">
       <figure class="fmt__ph" style="margin:0"><img src="/img/erik-hvat-portrait.jpg" alt="Эрик Хват" loading="lazy"><figcaption>Эрик Хват, ведущий групповых сессий</figcaption></figure>
       <div>
         <ul class="facts">
@@ -172,7 +177,7 @@ html{scroll-behavior:smooth}
           <li>Подключиться можно из любого удобного места. Понадобится стабильное интернет-соединение.</li>
         </ul>
         <h3 style="margin:0 0 14px">Регламент встречи</h3>
-        <div class="reg">
+        <div class="reg" style="margin-bottom:26px">
           <div><b>30 мин</b><span>Знакомство и разъяснение особенностей метода</span></div>
           <div><b>1,5 часа</b><span>Интенсивная работа (примерно)</span></div>
           <div><b>30 мин</b><span>Перерыв на отдых</span></div>
@@ -180,7 +185,6 @@ html{scroll-behavior:smooth}
           <div><b>1 час</b><span>Обратная связь (примерно)</span></div>
           <div><b>30 мин</b><span>Анонсирование следующей встречи</span></div>
         </div>
-        <p class="reg-total">Общая продолжительность: около 5 часов без учёта перерыва.</p>
         <a href="#format" class="btn btn-gold">Посмотреть стоимость</a>
       </div>
     </div>
@@ -205,7 +209,7 @@ html{scroll-behavior:smooth}
 <section class="g-sec section-alt" id="format">
   <div class="container">
     <h2>Выберите формат участия</h2>
-    <p class="g-sub">Абонемент открывает доступ к встречам программы. Также можно принять участие в одной отдельной сессии.</p>
+    <p class="g-sub">Вы можете принять участие в одной встрече или приобрести абонемент на серию встреч.</p>
     <div class="plans">
       <div class="plan">
         <h3>Короткий формат</h3>
@@ -236,8 +240,6 @@ html{scroll-behavior:smooth}
     <div class="terms">
       <h4>Условия использования абонементов</h4>
       <ul>
-        <li>Участник самостоятельно выбирает темы встреч.</li>
-        <li>Можно посещать любые встречи в пределах срока действия абонемента.</li>
         <li>Короткий формат даёт право посетить 4 встречи в течение одного месяца.</li>
         <li>Продолжительный формат даёт право посетить 8 встреч в течение двух месяцев.</li>
         <li>Срок действия абонемента начинается после посещения первой встречи.</li>
@@ -292,8 +294,8 @@ html{scroll-behavior:smooth}
     <h2>Частые вопросы</h2>
     <p class="g-sub">Нажмите на вопрос, чтобы увидеть ответ.</p>
     <div class="faq">
-      <details><summary>Существуют ли ограничения для участия в занятиях?</summary><p>Не допускаются люди в алкогольном или наркотическом опьянении, с острыми психическими расстройствами или в другом неадекватном состоянии.</p></details>
-      <details><summary>Нужно ли заранее готовить запрос?</summary><p>Вы должны написать и согласовать с ведущим свой запрос по теме до начала встречи.</p></details>
+      <details><summary>Существуют ли ограничения для участия в занятиях?</summary><p>Да. Не допускаются люди в алкогольном или наркотическом опьянении, с острыми психическими расстройствами или в другом неадекватном состоянии.</p></details>
+      <details><summary>Нужно ли заранее готовить запрос?</summary><p>Да. Вы должны написать и согласовать с ведущим свой запрос по теме до начала встречи.</p></details>
       <details><summary>Как получить доступ после оплаты?</summary><p>Мы пришлём Вам ссылку на кабинет за несколько часов до старта программы.</p></details>
       <details><summary>Можно ли прийти только на одну встречу?</summary><p>Можно, если Вас волнует только определённая тема.</p></details>
       <details><summary>Как начисляется бонус за приглашение?</summary><p>Приглашённый участник должен подтвердить организатору, что оплатил разовую встречу или абонемент по Вашей рекомендации. После подтверждения мы начислим бонус в соответствии с нашими правилами.</p></details>
@@ -333,8 +335,7 @@ html{scroll-behavior:smooth}
 <!-- Блок 9. Футер -->
 <div class="g-foot">
   <div class="container">
-    <b>ТИР · Вселенная ТИР</b>
-    Групповые сессии
+    <b>Духовная Вселенная ТИР: Групповые занятия</b>
     <em>«Исследуйте. Понимайте. Меняйтесь.»</em>
     <a href="#top" class="to-top">↑ Наверх</a>
   </div>
