@@ -299,7 +299,7 @@ html{scroll-behavior:smooth}
       <details><summary>Как получить доступ после оплаты?</summary><p>Мы пришлём Вам ссылку на кабинет за несколько часов до старта программы.</p></details>
       <details><summary>Можно ли прийти только на одну встречу?</summary><p>Можно, если Вас волнует только определённая тема.</p></details>
       <details><summary>Как начисляется бонус за приглашение?</summary><p>Приглашённый участник должен подтвердить организатору, что оплатил разовую встречу или абонемент по Вашей рекомендации. После подтверждения мы начислим бонус в соответствии с нашими правилами.</p></details>
-      <details><summary>Можно ли самостоятельно выбирать встречи по абонементу?</summary><p>Да, Вы можете самостоятельно выбирать любые встречи в течение срока действия абонемента. Если Вы пропустили оплаченную встречу, она сгорает и не переносится.</p></details>
+      <details><summary>Можно ли самостоятельно выбирать встречи по абонементу?</summary><p>Нет. Абонемент распространяется на серийные 4 и 8 встреч. Если Вы пропустили оплаченную встречу, она сгорает и не переносится.</p></details>
     </div>
   </div>
 </section>
@@ -311,7 +311,7 @@ html{scroll-behavior:smooth}
     <p>Выберите подходящий формат участия и оставьте заявку. После оплаты Вы получите информацию о том, как присоединиться к ближайшей группе.</p>
     <div class="form-section" style="max-width:560px;margin:0 auto;text-align:left">
       <h2 style="font-size:28px;text-align:center;margin:0 0 18px">Оставить заявку</h2>
-      <form class="leadForm form" data-source="gruppy-tir" style="max-width:none" id="gform">
+      <form class="form" data-source="gruppy-tir" style="max-width:none" id="gform">
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <label>Имя</label>
         <input type="text" name="name" placeholder="Как Вас зовут" required>
@@ -327,7 +327,7 @@ html{scroll-behavior:smooth}
         </select>
         <button type="submit" class="btn btn-gold">Оставить заявку</button>
       </form>
-      <p class="pay-note">Оплата проходит через платёжную систему Prodamus.</p>
+      <p class="pay-note">После отправки заявки Вы перейдёте на страницу оплаты. Оплата проходит через платёжную систему Prodamus.</p>
     </div>
   </div>
 </section>
@@ -348,6 +348,19 @@ html{scroll-behavior:smooth}
 (function(){
   var t=document.getElementById('topics'),b=document.getElementById('moreBtn');
   b.addEventListener('click',function(){var o=t.classList.toggle('is-open');b.textContent=o?'Скрыть':'Показать ещё';});
+  var PAY={"4 встречи - 16 000 ₽":"https://link.payform.ru/?paymentLinkId=5e54c170-00b0-41d1-a7cf-e46dfd3808fa","8 встреч - 24 000 ₽":"https://link.payform.ru/?paymentLinkId=70c66a07-c8e5-48f8-950e-b2a93ee4a4b5","Разовая встреча - 5 000 ₽":"https://link.payform.ru/?paymentLinkId=bdb5672d-8a13-485f-8217-d21321852462"};
+  var f=document.getElementById('gform');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button[type="submit"]'),d={};
+    new FormData(f).forEach(function(v,k){d[k]=v;});
+    if(d._gotcha)return;
+    if(!d.name||!d.phone){alert('Заполните имя и телефон');return;}
+    d.source='gruppy-tir';
+    b.disabled=true;b.textContent='Отправляем...';
+    var go=function(){b.textContent='Переходим к оплате...';location.href=PAY[d.format];};
+    fetch("https://lead-relay.leestygpt.workers.dev/lead/GPDG9H3E9M",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(go,go);
+  });
   document.querySelectorAll('[data-fmt]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('gformat').value=a.getAttribute('data-fmt');});});
 })();
 </script>
